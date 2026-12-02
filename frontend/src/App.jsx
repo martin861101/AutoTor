@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import LibraryBrowser from './LibraryBrowser'
 
 const icons = {
   download: '<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/>',
@@ -12,6 +13,8 @@ const icons = {
   x: '<path d="m6 6 12 12M18 6 6 18"/>',
   alert: '<path d="M12 9v4m0 4h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
   check: '<path d="m5 12 4 4L19 6"/>',
+  refresh: '<path d="M20 7v5h-5M4 17v-5h5M6.1 7a7 7 0 0 1 11.6-2L20 8M4 16l2.3 3A7 7 0 0 0 17.9 17"/>',
+  folder: '<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
 }
 
 function Icon({ name, size = 20 }) {
@@ -70,14 +73,15 @@ function StorageCard({ item }) {
       <div className="storage-main">
         <div className="storage-title-row">
           <div>
-            <h3>{item.label} storage</h3>
-            <p>{item.path}</p>
+            <h3>{item.label}</h3>
+            <p>{item.share || item.path}</p>
           </div>
           <div className="storage-free">
             <strong>{ready ? `${formatBytes(item.available_bytes)} free` : 'Unavailable'}</strong>
             <span>{ready ? `of ${formatBytes(item.total_bytes)}` : item.error}</span>
           </div>
         </div>
+        <div className="share-status"><span className={item.mounted ? 'available' : 'unavailable'}>{item.mounted ? 'Mounted' : 'Offline'}</span><span className={item.writable ? 'available' : 'unavailable'}>{item.writable ? 'Writable' : 'Not writable'}</span></div>
         <div className="meter" aria-label={`${percentage}% used`}><span style={{ width: `${percentage}%` }} /></div>
         <span className="storage-used">{ready ? `${formatBytes(used)} used (${percentage}%)` : 'Downloads are blocked until storage is writable'}</span>
       </div>
@@ -127,7 +131,7 @@ function DeleteDialog({ torrent, onClose, onConfirm, busy }) {
         <p>{torrent.name}</p>
         <label className="checkbox-row">
           <input type="checkbox" checked={deleteFiles} onChange={(event) => setDeleteFiles(event.target.checked)} />
-          <span><strong>Also delete downloaded files</strong><small>This permanently removes data from the Windows share.</small></span>
+          <span><strong>Also delete downloaded files</strong><small>This permanently removes data from media storage.</small></span>
         </label>
         <div className="dialog-actions">
           <button className="button secondary" onClick={onClose} disabled={busy}>Cancel</button>
@@ -156,15 +160,19 @@ export default function App() {
   const [busy, setBusy] = useState(false)
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [notice, setNotice] = useState(null)
+  const [jellyfinConfigured, setJellyfinConfigured] = useState(false)
+  const [refreshingJellyfin, setRefreshingJellyfin] = useState(false)
+  const [libraryOpen, setLibraryOpen] = useState(false)
 
   const showNotice = useCallback((message, type = 'error') => setNotice({ message, type }), [])
   const load = useCallback(async () => {
-    const [healthResult, storageResult, torrentsResult] = await Promise.allSettled([
-      api('/api/health'), api('/api/storage'), api('/api/torrents'),
+    const [healthResult, storageResult, torrentsResult, jellyfinResult] = await Promise.allSettled([
+      api('/api/health'), api('/api/storage'), api('/api/torrents'), api('/api/jellyfin'),
     ])
     setHealth(healthResult.status === 'fulfilled' ? healthResult.value : { status: 'degraded' })
     if (storageResult.status === 'fulfilled') setStorage(storageResult.value.destinations)
     if (torrentsResult.status === 'fulfilled') setTorrents(torrentsResult.value.torrents)
+    setJellyfinConfigured(jellyfinResult.status === 'fulfilled' && jellyfinResult.value.configured)
   }, [])
 
   useEffect(() => {
@@ -240,6 +248,18 @@ export default function App() {
       showNotice(error.message)
     } finally {
       setBusy(false)
+    }
+  }
+
+  const refreshJellyfin = async () => {
+    setRefreshingJellyfin(true)
+    try {
+      const result = await api('/api/jellyfin/refresh', { method: 'POST' })
+      showNotice(result.message, 'success')
+    } catch (error) {
+      showNotice(error.message)
+    } finally {
+      setRefreshingJellyfin(false)
     }
   }
 
@@ -326,11 +346,29 @@ export default function App() {
           <StorageCard item={storage.find((item) => item.destination === 'movies')} />
         </section>
 
+        {storage.length === 2 && storage[0].volume_id === storage[1].volume_id && <p className="shared-volume-note">Movies and Series share one storage volume. Their free space is shared.</p>}
+
+        <section className="panel library-panel">
+          <div className="queue-header">
+            <div className="section-heading"><div className="icon-tile accent"><Icon name="folder" /></div><div><h2>Media library</h2><p>Browse the Movies and Series folders.</p></div></div>
+            <button className="button secondary" onClick={() => setLibraryOpen((value) => !value)} aria-expanded={libraryOpen} aria-controls="media-library"><Icon name="folder" />{libraryOpen ? 'Hide library' : 'Browse library'}</button>
+          </div>
+          {libraryOpen && <div id="media-library"><LibraryBrowser api={api} Icon={Icon} formatBytes={formatBytes} storage={storage} onNotice={showNotice} onDeleted={load} /></div>}
+        </section>
+
         <section className="panel queue-panel">
           <div className="queue-header">
             <div className="section-heading"><div className="icon-tile accent"><Icon name="list" /></div><div><h2>Downloads</h2><p>Live queue from qBittorrent.</p></div></div>
-            <div className="filters" aria-label="Filter downloads">
-              {['all', 'downloading', 'paused', 'completed'].map((key) => <button key={key} className={filter === key ? 'active' : ''} onClick={() => setFilter(key)}><span>{key[0].toUpperCase() + key.slice(1)}</span><i>{counts[key]}</i></button>)}
+            <div className="queue-controls">
+              <div className="filters" aria-label="Filter downloads">
+                {['all', 'downloading', 'paused', 'completed'].map((key) => <button key={key} className={filter === key ? 'active' : ''} onClick={() => setFilter(key)}><span>{key[0].toUpperCase() + key.slice(1)}</span><i>{counts[key]}</i></button>)}
+              </div>
+              <div className="jellyfin-control">
+                <button className="button secondary" onClick={refreshJellyfin} disabled={!jellyfinConfigured || refreshingJellyfin} aria-busy={refreshingJellyfin} aria-describedby="jellyfin-hint">
+                  <Icon name="refresh" />{refreshingJellyfin ? 'Requesting refresh…' : 'Refresh Jellyfin'}
+                </button>
+                <small id="jellyfin-hint">{jellyfinConfigured ? 'Scan your libraries after downloads finish.' : 'Connect Jellyfin to enable library refresh.'}</small>
+              </div>
             </div>
           </div>
           <div className="table-wrap">

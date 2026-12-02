@@ -3,7 +3,7 @@ services:
   qbittorrent:
     image: lscr.io/linuxserver/qbittorrent:latest
     container_name: autotor-qbittorrent
-    restart: unless-stopped
+    restart: "no"
 
     environment:
       - PUID=0
@@ -19,13 +19,21 @@ services:
 
     volumes:
       - ./qbittorrent/config:/config
-      - /mnt/series:/downloads/series
-      - /mnt/movies:/downloads/movies
+      - type: bind
+        source: /mnt/media/series
+        target: /downloads/series
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /mnt/media/movies
+        target: /downloads/movies
+        bind:
+          create_host_path: false
 
   autotor-api:
     build: ./backend
     container_name: autotor-api
-    restart: unless-stopped
+    restart: "no"
     depends_on:
       - qbittorrent
     environment:
@@ -33,11 +41,22 @@ services:
       AUTOTOR_QB_USERNAME: ${QBITTORRENT_USERNAME:-admin}
       AUTOTOR_QB_PASSWORD: ${QBITTORRENT_PASSWORD:-}
       AUTOTOR_TRUSTED_NETWORKS: ${AUTOTOR_TRUSTED_NETWORKS:-127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16}
-      AUTOTOR_SERIES_VOLUME_ID: ${AUTOTOR_SERIES_VOLUME_ID:-plex-media}
-      AUTOTOR_MOVIES_VOLUME_ID: ${AUTOTOR_MOVIES_VOLUME_ID:-plex-media}
+      AUTOTOR_JELLYFIN_URL: ${AUTOTOR_JELLYFIN_URL:-}
+      AUTOTOR_JELLYFIN_API_KEY: ${AUTOTOR_JELLYFIN_API_KEY:-}
+      AUTOTOR_JELLYFIN_TIMEOUT_SECONDS: ${AUTOTOR_JELLYFIN_TIMEOUT_SECONDS:-120}
+      AUTOTOR_SERIES_VOLUME_ID: external-media
+      AUTOTOR_MOVIES_VOLUME_ID: external-media
     volumes:
-      - /mnt/series:/storage/series
-      - /mnt/movies:/storage/movies
+      - type: bind
+        source: /mnt/media/series
+        target: /storage/series
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /mnt/media/movies
+        target: /storage/movies
+        bind:
+          create_host_path: false
     security_opt:
       - no-new-privileges:true
 
@@ -45,7 +64,7 @@ services:
     build: ./backend
     container_name: autotor-organizer
     command: ["python", "-m", "app.organizer"]
-    restart: unless-stopped
+    restart: "no"
     depends_on:
       - qbittorrent
     environment:
@@ -53,14 +72,18 @@ services:
       AUTOTOR_QB_USERNAME: ${QBITTORRENT_USERNAME:-admin}
       AUTOTOR_QB_PASSWORD: ${QBITTORRENT_PASSWORD:-}
     volumes:
-      - /mnt/series:/storage/series
+      - type: bind
+        source: /mnt/media/series
+        target: /storage/series
+        bind:
+          create_host_path: false
     security_opt:
       - no-new-privileges:true
 
   autotor-web:
     build: ./frontend
     container_name: autotor-web
-    restart: unless-stopped
+    restart: "no"
     depends_on:
       - autotor-api
     ports:

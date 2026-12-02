@@ -91,6 +91,14 @@ findmnt -T /mnt/series
 
 Both paths must be live, writable CIFS mounts. AutoTor also performs its own write validation before allowing downloads.
 
+The storage binds use `rslave` propagation so CIFS mounts activated by systemd after container startup become visible inside the containers. The host mount points must have shared propagation (`findmnt -o TARGET,FSTYPE,PROPAGATION -T /mnt/series`, and likewise for Movies), as they normally do on a systemd host. Missing source directories are rejected instead of being created as local download folders.
+
+After updating an existing installation, recreate the storage consumers to apply the mount settings:
+
+```bash
+docker compose up -d --build --force-recreate qbittorrent autotor-api autotor-organizer
+```
+
 ### 4. Launch AutoTor
 
 ```bash
@@ -124,6 +132,14 @@ The `autotor-organizer` service checks qBittorrent every 60 seconds. When a comp
 The organizer skips incomplete torrents, files already in subfolders, multi-file packs, non-video files, and names without an episode pattern. It also skips a move if the Series CIFS mount is unavailable or the destination file already exists. Multi-file season packs need manual organization.
 
 To check its activity, run `docker compose logs -f autotor-organizer`. In qBittorrent, enable **Append .!qB extension to incomplete files** so Jellyfin does not scan partial videos at the Series root.
+
+## Media library and share storage
+
+Use **Browse library** to list the Movies and Series Windows shares, open folders, and permanently delete selected files or folders. Share cards display mount and write status, free space, and used capacity. Read [docs/LIBRARY.md](docs/LIBRARY.md) for deletion behavior and Windows permissions.
+
+## Jellyfin library refresh
+
+Use **Refresh Jellyfin** beside the download filters after a download completes to scan your Jellyfin libraries for new media. The button reports when the refresh request succeeds or fails. Setup instructions are in [docs/JELLYFIN.md](docs/JELLYFIN.md).
 
 ## 🛡️ Security & storage protection
 

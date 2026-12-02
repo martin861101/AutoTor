@@ -28,6 +28,7 @@ class StorageStatus:
     available_bytes: int = 0
     total_bytes: int = 0
     error: str | None = None
+    share: str | None = None
 
     def model(self) -> dict:
         return asdict(self)
@@ -37,7 +38,15 @@ def _decode_mount_path(value: str) -> str:
     return value.replace("\\040", " ").replace("\\011", "\t").replace("\\134", "\\")
 
 
-def mount_details(path: str, mountinfo_path: str = "/proc/self/mountinfo") -> tuple[str, str] | None:
+def is_media_mount(filesystem: str, source: str) -> bool:
+    if filesystem == "cifs":
+        return True
+    return filesystem in {"fuseblk", "ntfs", "ntfs3"} and source.startswith("/dev/")
+
+
+def mount_details(
+    path: str, mountinfo_path: str = "/proc/self/mountinfo", *, exact: bool = False
+) -> tuple[str, str] | None:
     resolved = os.path.realpath(path)
     best: tuple[str, str, str] | None = None
     with open(mountinfo_path, encoding="utf-8") as mountinfo:
@@ -50,9 +59,10 @@ def mount_details(path: str, mountinfo_path: str = "/proc/self/mountinfo") -> tu
             if len(left_fields) < 5 or len(right_fields) < 2:
                 continue
             mountpoint = _decode_mount_path(left_fields[4])
-            if resolved == mountpoint or resolved.startswith(mountpoint.rstrip("/") + "/"):
+            if resolved == mountpoint or (not exact and resolved.startswith(mountpoint.rstrip("/") + "/")):
                 candidate = (mountpoint, right_fields[0], right_fields[1])
-                if best is None or len(mountpoint) > len(best[0]):
+                # A later mount can cover an automount at the same path.
+                if best is None or len(mountpoint) >= len(best[0]):
                     best = candidate
     return (best[1], best[2]) if best else None
 
@@ -66,10 +76,14 @@ def validate_storage(destination: Destination, probe_write: bool = True) -> Stor
     )
     path = Path(destination.host_path)
     try:
-        details = mount_details(str(path))
-        if not details or details[0].lower() != "cifs":
-            raise StorageError("Storage is not mounted as CIFS.")
+        # Access the directory so any systemd automount activates before inspection.
+        with os.scandir(path):
+            pass
+        details = mount_details(str(path), exact=True)
+        if not details or not is_media_mount(*details):
+            raise StorageError("Storage is not mounted as CIFS or NTFS.")
         status.mounted = True
+        status.share = details[1]
         if probe_write:
             probe = path / f".autotor-write-check-{secrets.token_hex(8)}"
             try:
@@ -99,4 +113,3 @@ def ensure_storage(destination: Destination, required_bytes: int = 0, reserved_b
     if needed and status.available_bytes < needed:
         raise StorageError("The selected storage does not have enough available space.")
     return status
-

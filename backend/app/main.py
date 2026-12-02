@@ -5,13 +5,16 @@ from collections import defaultdict
 from contextlib import asynccontextmanager
 from typing import Literal
 from urllib.parse import parse_qs, urlparse
+from pathlib import PurePosixPath
 
-from fastapi import Depends, FastAPI, HTTPException, Request
+import httpx
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from .config import Settings, get_settings
 from .fetcher import BulkLink, FetchError, episode_identity, fetch_magnet, scan_bulk_links
+from .library import LibraryError, check_delete, delete_library_item, list_library
 from .magnet import MagnetError, magnet_info_hash, magnet_size, validate_magnet
 from .qbittorrent import QBittorrentClient, QBittorrentError
 from .storage import Destination, StorageError, ensure_storage, validate_storage
@@ -47,6 +50,12 @@ class BulkDownloadRequest(BaseModel):
 class ActionRequest(BaseModel):
     delete_files: bool = False
     confirm_delete_files: bool = False
+
+
+class LibraryDeleteRequest(BaseModel):
+    path: str = Field(min_length=1, max_length=4096)
+    version: str = Field(min_length=64, max_length=64)
+    confirm_delete: bool = False
 
 
 def destinations(settings: Settings) -> dict[str, Destination]:
@@ -190,6 +199,11 @@ async def qbittorrent_error_handler(_request: Request, exc: QBittorrentError):
     return JSONResponse(status_code=502, content={"detail": str(exc)})
 
 
+@app.exception_handler(LibraryError)
+async def library_error_handler(_request: Request, exc: LibraryError):
+    return JSONResponse(status_code=exc.status_code, content={"detail": str(exc)})
+
+
 def get_qb(request: Request) -> QBittorrentClient:
     return request.app.state.qb
 
@@ -213,6 +227,97 @@ async def storage(request: Request):
         *(asyncio.to_thread(validate_storage, destination) for destination in choices.values())
     )
     return {"destinations": [status.model() for status in results]}
+
+
+def library_destination(request: Request, key: str) -> Destination:
+    destination = destinations(request.app.state.settings).get(key)
+    if not destination:
+        raise HTTPException(status_code=422, detail="Choose Movies or Series.")
+    return destination
+
+
+def library_path_parts(path: PurePosixPath) -> tuple[str, ...]:
+    parts = tuple(part.casefold() for part in path.parts)
+    # qBittorrent can append this suffix to files while they are downloading.
+    if parts and parts[-1].endswith(".!qb"):
+        return (*parts[:-1], parts[-1][:-4])
+    return parts
+
+
+@app.get("/api/library/{destination_key}")
+async def library_contents(request: Request, destination_key: str, path: str = Query(default="", max_length=4096)):
+    destination = library_destination(request, destination_key)
+    return await asyncio.to_thread(list_library, destination, path)
+
+
+@app.post("/api/library/{destination_key}/delete")
+async def library_delete(
+    payload: LibraryDeleteRequest, request: Request, destination_key: str,
+    qb: QBittorrentClient = Depends(get_qb),
+):
+    destination = library_destination(request, destination_key)
+    if not payload.confirm_delete:
+        raise HTTPException(status_code=422, detail="Confirm permanent deletion from media storage.")
+    if not hasattr(request.app.state, "library_locks"):
+        request.app.state.library_locks = {}
+    lock = request.app.state.library_locks.setdefault(destination.key, asyncio.Lock())
+    async with lock:
+        await asyncio.to_thread(check_delete, destination, payload.path, payload.version)
+        selected = library_path_parts(PurePosixPath(destination.qb_path) / payload.path)
+        hashes = []
+        for torrent in await qb.torrents():
+            content = torrent.get("content_path")
+            if not content and torrent.get("save_path") and torrent.get("name"):
+                content = str(PurePosixPath(torrent["save_path"]) / torrent["name"])
+            if not content:
+                continue
+            torrent_path = library_path_parts(PurePosixPath(content))
+            if selected[:len(torrent_path)] == torrent_path or torrent_path[:len(selected)] == selected:
+                if float(torrent.get("progress") or 0) < 1 or torrent.get("state") == "moving":
+                    raise HTTPException(status_code=409, detail="An unfinished download uses this item. Remove that torrent from the queue before deleting it.")
+                hashes.append(torrent["hash"])
+        if hashes:
+            # Remove completed torrent records without deleting other pack files.
+            await qb.action("delete", hashes, delete_files=False)
+            request.app.state.storage_holds.difference_update(hashes)
+        await asyncio.to_thread(delete_library_item, destination, payload.path, payload.version)
+    return {"message": f"Permanently deleted {PurePosixPath(payload.path).name} from the {destination.label} library.",
+            "removed_torrents": len(hashes)}
+
+
+@app.get("/api/jellyfin")
+async def jellyfin_status(request: Request):
+    settings = request.app.state.settings
+    return {"configured": bool(settings.jellyfin_url.strip() and settings.jellyfin_api_key.strip())}
+
+
+@app.post("/api/jellyfin/refresh", status_code=202)
+async def refresh_jellyfin(request: Request):
+    settings = request.app.state.settings
+    base_url = settings.jellyfin_url.strip().rstrip("/")
+    api_key = settings.jellyfin_api_key.strip()
+    if not base_url or not api_key:
+        raise HTTPException(status_code=503, detail="Configure the Jellyfin server URL and API key to refresh its library.")
+    parsed = urlparse(base_url)
+    if parsed.scheme not in {"http", "https"} or not parsed.hostname or parsed.username or parsed.query or parsed.fragment:
+        raise HTTPException(status_code=503, detail="Configure a valid HTTP or HTTPS Jellyfin server URL.")
+    try:
+        async with httpx.AsyncClient(timeout=settings.jellyfin_timeout_seconds, follow_redirects=False) as client:
+            response = await client.post(
+                f"{base_url}/Library/Refresh",
+                headers={"Authorization": f'MediaBrowser Token="{api_key}"'},
+            )
+    except httpx.TimeoutException as exc:
+        raise HTTPException(status_code=504, detail="Jellyfin did not respond in time. The library scan may still be running.") from exc
+    except (httpx.HTTPError, ValueError) as exc:
+        raise HTTPException(status_code=502, detail="Could not reach Jellyfin. Check the server URL and connection.") from exc
+    if response.status_code in {401, 403}:
+        raise HTTPException(status_code=502, detail="Jellyfin rejected the API key. Check its API key and permissions.")
+    if response.status_code == 404:
+        raise HTTPException(status_code=502, detail="Jellyfin's refresh endpoint was not found. Check the server URL, including its base path.")
+    if not response.is_success:
+        raise HTTPException(status_code=502, detail="Jellyfin could not accept the library refresh. Check the server and try again.")
+    return {"message": "Jellyfin library refresh requested. New media may take a few minutes to appear."}
 
 
 @app.get("/api/torrents")

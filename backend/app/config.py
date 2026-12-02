@@ -9,6 +9,9 @@ class Settings(BaseSettings):
     qb_url: str = "http://qbittorrent:9090"
     qb_username: str = "admin"
     qb_password: str = ""
+    jellyfin_url: str = ""
+    jellyfin_api_key: str = ""
+    jellyfin_timeout_seconds: float = 120.0
     trusted_networks: str = "127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
     fetch_timeout_seconds: float = 10.0
     fetch_max_bytes: int = 2_000_000
@@ -24,4 +27,3 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     return Settings()
-
