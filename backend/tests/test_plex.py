@@ -14,7 +14,9 @@ SECTIONS = """<MediaContainer>
 
 
 def client_with_settings(**kwargs):
-    main.app.state.settings = Settings(**kwargs)
+    defaults = {"plex_url": "", "plex_token": ""}
+    defaults.update(kwargs)
+    main.app.state.settings = Settings(**defaults)
     transport = httpx.ASGITransport(app=main.app, client=("127.0.0.1", 50000))
     return AsyncClient(transport=transport, base_url="http://autotor")
 
