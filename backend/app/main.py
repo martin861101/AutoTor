@@ -14,6 +14,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from . import plex
+from .search import router as search_router
 from .config import Settings, get_settings
 from .fetcher import BulkLink, FetchError, episode_identity, fetch_magnet, scan_bulk_links
 from .library import LibraryError, check_delete, delete_library_item, list_library
@@ -170,6 +171,9 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="AutoTor API", version="1.0.0", docs_url=None, redoc_url=None, lifespan=lifespan)
+
+
+app.include_router(search_router)
 
 
 @app.middleware("http")

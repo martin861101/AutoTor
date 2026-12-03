@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import LibraryBrowser from './LibraryBrowser'
+import MultiSearch from './MultiSearch'
 
 const icons = {
   download: '<path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/>',
@@ -563,6 +564,8 @@ export default function App() {
             </div>
           </fieldset>
         </form>
+
+        <MultiSearch api={api} formatBytes={formatBytes} onDownloaded={load} onBulkPage={(page, dest, quality) => { setSource(page); setMode('bulk'); setDestination(dest); setResolutions(quality === 'any' ? [] : [quality]); window.scrollTo({top:0,behavior:'smooth'}) }} />
 
         <section className="storage-section" aria-label="Storage status">
           <div className="storage-grid">

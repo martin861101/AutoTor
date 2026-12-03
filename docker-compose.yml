@@ -54,6 +54,7 @@ services:
       AUTOTOR_SERIES_VOLUME_ID: external-media
       AUTOTOR_MOVIES_VOLUME_ID: external-media
     volumes:
+      - search-data:/app/search-data
       - type: bind
         source: /mnt/media/series
         target: /storage/series
@@ -97,3 +98,6 @@ services:
       - "9091:80"
     security_opt:
       - no-new-privileges:true
+
+volumes:
+  search-data:
