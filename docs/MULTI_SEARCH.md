@@ -1,0 +1,3 @@
+# Multi-source search
+
+Configure public Torznab RSS search endpoints in the collapsed Search sources panel. Save sources before searching. Only magnet-bearing results with seed counts are supported. Search ranks by seeds after quality filtering and hash deduplication. Select downloads or transfer a result page into the existing bulk form and review filters before submitting. Use only authorised content. Configuration persists in the search-data Docker volume. Arbitrary HTML sites, local Prowlarr, connection testing and torrent-file-only feeds are not supported in this initial version. Rebuild API and web containers after merging. Run backend pytest and frontend build before deployment.

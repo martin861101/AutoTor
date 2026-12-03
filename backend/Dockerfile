@@ -12,6 +12,7 @@ COPY tests ./tests
 COPY pytest.ini .
 
 RUN useradd --system --uid 10001 --gid 0 autotor
+RUN mkdir -p /app/search-data && chown autotor:0 /app/search-data
 USER autotor
 
 EXPOSE 8000
