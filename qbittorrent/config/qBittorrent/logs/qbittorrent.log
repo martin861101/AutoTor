@@ -218,3 +218,249 @@
 (N) 2026-12-02T21:59:53 - Added new torrent. Torrent: "Lanterns 2026 S01E03 1080p WEB h264-ETHEL"
 (N) 2026-12-02T21:59:53 - Added new torrent. Torrent: "Lanterns 2026 S01E01 1080p WEB H264-CAKES"
 (N) 2026-12-02T21:59:53 - Added new torrent. Torrent: "Lanterns 2026 S01E06 1080p WEB H264-CAKES"
+(N) 2026-12-02T22:09:02 - Torrent download finished. Torrent: "Lanterns 2026 S01E02 1080p WEB h264-ETHEL"
+(N) 2026-12-02T22:09:04 - WebUI Set location: moving "Lanterns 2026 S01E02 1080p WEB h264-ETHEL", from "/downloads/series" to "/downloads/series/Lanterns (2026)/Season 01"
+(N) 2026-12-02T22:09:04 - Enqueued torrent move. Torrent: "Lanterns 2026 S01E02 1080p WEB h264-ETHEL". Source: "/downloads/series". Destination: "/downloads/series/Lanterns (2026)/Season 01"
+(N) 2026-12-02T22:09:04 - Start moving torrent. Torrent: "Lanterns 2026 S01E02 1080p WEB h264-ETHEL". Destination: "/downloads/series/Lanterns (2026)/Season 01"
+(N) 2026-12-02T22:09:04 - Moved torrent successfully. Torrent: "Lanterns 2026 S01E02 1080p WEB h264-ETHEL". Destination: "/downloads/series/Lanterns (2026)/Season 01"
+(N) 2026-12-02T22:10:32 - Torrent download finished. Torrent: "Lanterns 2026 S01E05 1080p WEB h264-ETHEL"
+(N) 2026-12-02T22:10:50 - Torrent download finished. Torrent: "Lanterns 2026 S01E04 1080p WEB H264-CAKES"
+(N) 2026-12-02T22:11:04 - WebUI Set location: moving "Lanterns 2026 S01E05 1080p WEB h264-ETHEL", from "/downloads/series" to "/downloads/series/Lanterns (2026)/Season 01"
+(N) 2026-12-02T22:11:04 - Enqueued torrent move. Torrent: "Lanterns 2026 S01E05 1080p WEB h264-ETHEL". Source: "/downloads/series". Destination: "/downloads/series/Lanterns (2026)/Season 01"
+(N) 2026-12-02T22:11:04 - Start moving torrent. Torrent: "Lanterns 2026 S01E05 1080p WEB h264-ETHEL". Destination: "/downloads/series/Lanterns (2026)/Season 01"
+(N) 2026-12-02T22:11:04 - Moved torrent successfully. Torrent: "Lanterns 2026 S01E05 1080p WEB h264-ETHEL". Destination: "/downloads/series/Lanterns (2026)/Season 01"
+(N) 2026-12-02T22:11:04 - WebUI Set location: moving "Lanterns 2026 S01E04 1080p WEB H264-CAKES", from "/downloads/series" to "/downloads/series/Lanterns (2026)/Season 01"
+(N) 2026-12-02T22:11:04 - Enqueued torrent move. Torrent: "Lanterns 2026 S01E04 1080p WEB H264-CAKES". Source: "/downloads/series". Destination: "/downloads/series/Lanterns (2026)/Season 01"
+(N) 2026-12-02T22:11:04 - Start moving torrent. Torrent: "Lanterns 2026 S01E04 1080p WEB H264-CAKES". Destination: "/downloads/series/Lanterns (2026)/Season 01"
+(N) 2026-12-02T22:11:04 - Moved torrent successfully. Torrent: "Lanterns 2026 S01E04 1080p WEB H264-CAKES". Destination: "/downloads/series/Lanterns (2026)/Season 01"
+(N) 2026-12-02T22:18:00 - Torrent download finished. Torrent: "Lanterns 2026 S01E01 1080p WEB H264-CAKES"
+(N) 2026-12-02T22:18:04 - WebUI Set location: moving "Lanterns 2026 S01E01 1080p WEB H264-CAKES", from "/downloads/series" to "/downloads/series/Lanterns (2026)/Season 01"
+(N) 2026-12-02T22:18:04 - Enqueued torrent move. Torrent: "Lanterns 2026 S01E01 1080p WEB H264-CAKES". Source: "/downloads/series". Destination: "/downloads/series/Lanterns (2026)/Season 01"
+(N) 2026-12-02T22:18:04 - Start moving torrent. Torrent: "Lanterns 2026 S01E01 1080p WEB H264-CAKES". Destination: "/downloads/series/Lanterns (2026)/Season 01"
+(N) 2026-12-02T22:18:04 - Moved torrent successfully. Torrent: "Lanterns 2026 S01E01 1080p WEB H264-CAKES". Destination: "/downloads/series/Lanterns (2026)/Season 01"
+(W) 2026-12-02T22:18:23 - Failed to restore torrent. Files were probably moved or storage isn't accessible. Torrent: "Lanterns 2026 S01E08 1080p WEB h264-ETHEL". Reason: "Lanterns.2026.S01E08.1080p.WEB.h264-ETHEL[EZTVx.to].mkv fast resume rejected. file_stat(/downloads/series/Lanterns (2026)/Season 01/Lanterns.2026.S01E08.1080p.WEB.h264-ETHEL[EZTVx.to].mkv): mismatching file size"
+(N) 2026-12-02T22:20:03 - Torrent download finished. Torrent: "Lanterns 2026 S01E03 1080p WEB h264-ETHEL"
+(N) 2026-12-02T22:20:04 - WebUI Set location: moving "Lanterns 2026 S01E03 1080p WEB h264-ETHEL", from "/downloads/series" to "/downloads/series/Lanterns (2026)/Season 01"
+(N) 2026-12-02T22:20:04 - Enqueued torrent move. Torrent: "Lanterns 2026 S01E03 1080p WEB h264-ETHEL". Source: "/downloads/series". Destination: "/downloads/series/Lanterns (2026)/Season 01"
+(N) 2026-12-02T22:20:04 - Start moving torrent. Torrent: "Lanterns 2026 S01E03 1080p WEB h264-ETHEL". Destination: "/downloads/series/Lanterns (2026)/Season 01"
+(N) 2026-12-02T22:20:04 - Moved torrent successfully. Torrent: "Lanterns 2026 S01E03 1080p WEB h264-ETHEL". Destination: "/downloads/series/Lanterns (2026)/Season 01"
+(N) 2026-12-02T22:21:08 - Torrent download finished. Torrent: "Lanterns 2026 S01E06 1080p WEB H264-CAKES"
+(N) 2026-12-02T22:22:04 - WebUI Set location: moving "Lanterns 2026 S01E06 1080p WEB H264-CAKES", from "/downloads/series" to "/downloads/series/Lanterns (2026)/Season 01"
+(N) 2026-12-02T22:22:04 - Enqueued torrent move. Torrent: "Lanterns 2026 S01E06 1080p WEB H264-CAKES". Source: "/downloads/series". Destination: "/downloads/series/Lanterns (2026)/Season 01"
+(N) 2026-12-02T22:22:04 - Start moving torrent. Torrent: "Lanterns 2026 S01E06 1080p WEB H264-CAKES". Destination: "/downloads/series/Lanterns (2026)/Season 01"
+(N) 2026-12-02T22:22:04 - Moved torrent successfully. Torrent: "Lanterns 2026 S01E06 1080p WEB H264-CAKES". Destination: "/downloads/series/Lanterns (2026)/Season 01"
+(N) 2026-12-02T22:51:31 - qBittorrent termination initiated
+(N) 2026-12-02T22:51:31 - Saving resume data completed.
+(N) 2026-12-02T22:51:32 - BitTorrent session successfully finished.
+(N) 2026-12-02T22:51:32 - qBittorrent is now ready to exit
+(N) 2026-12-02T22:53:13 - qBittorrent v5.2.3 started. Process ID: 149
+(N) 2026-12-02T22:53:13 - Using config directory: /config/qBittorrent
+(N) 2026-12-02T22:53:13 - Trying to listen on the following list of IP addresses: "0.0.0.0:6881,[::]:6881"
+(I) 2026-12-02T22:53:13 - Peer ID: "-qB5230-"
+(I) 2026-12-02T22:53:13 - HTTP User-Agent: "qBittorrent/5.2.3"
+(I) 2026-12-02T22:53:13 - Distributed Hash Table (DHT) support: ON
+(I) 2026-12-02T22:53:13 - Local Peer Discovery support: ON
+(I) 2026-12-02T22:53:13 - Peer Exchange (PeX) support: ON
+(I) 2026-12-02T22:53:13 - Anonymous mode: OFF
+(I) 2026-12-02T22:53:13 - Encryption support: ON
+(I) 2026-12-02T22:53:13 - Successfully listening on IP. IP: "127.0.0.1". Port: "TCP/6881"
+(I) 2026-12-02T22:53:13 - Successfully listening on IP. IP: "127.0.0.1". Port: "UTP/6881"
+(I) 2026-12-02T22:53:13 - Successfully listening on IP. IP: "::1". Port: "TCP/6881"
+(I) 2026-12-02T22:53:13 - Successfully listening on IP. IP: "::1". Port: "UTP/6881"
+(N) 2026-12-02T22:53:13 - Restored torrent. Torrent: "Lanterns 2026 S01E08 1080p WEB h264-ETHEL"
+(W) 2026-12-02T22:53:13 - Failed to restore torrent. Files were probably moved or storage isn't accessible. Torrent: "Lanterns 2026 S01E08 1080p WEB h264-ETHEL". Reason: "Lanterns.2026.S01E08.1080p.WEB.h264-ETHEL[EZTVx.to].mkv fast resume rejected. file_stat(/downloads/series/Lanterns (2026)/Season 01/Lanterns.2026.S01E08.1080p.WEB.h264-ETHEL[EZTVx.to].mkv): mismatching file size"
+(N) 2026-12-02T22:53:13 - Restored torrent. Torrent: "Lanterns 2026 S01E02 1080p WEB h264-ETHEL"
+(N) 2026-12-02T22:53:13 - Restored torrent. Torrent: "Lanterns 2026 S01E05 1080p WEB h264-ETHEL"
+(N) 2026-12-02T22:53:13 - Restored torrent. Torrent: "Lanterns 2026 S01E04 1080p WEB H264-CAKES"
+(N) 2026-12-02T22:53:13 - Restored torrent. Torrent: "Lanterns 2026 S01E03 1080p WEB h264-ETHEL"
+(N) 2026-12-02T22:53:13 - Restored torrent. Torrent: "Lanterns 2026 S01E01 1080p WEB H264-CAKES"
+(N) 2026-12-02T22:53:13 - Restored torrent. Torrent: "Lanterns 2026 S01E06 1080p WEB H264-CAKES"
+(I) 2026-12-02T22:53:13 - IP geolocation database loaded. Type: DBIP-Country-Lite. Build time: Tue Dec 1 04:37:53 2026.
+(N) 2026-12-02T22:53:13 - Using built-in WebUI.
+(N) 2026-12-02T22:53:13 - WebUI translation for selected locale (en) has been successfully loaded.
+(N) 2026-12-02T22:53:13 - WebUI: Now listening on IP: *, port: 9090
+(N) 2026-12-03T00:54:41 - qBittorrent termination initiated
+(N) 2026-12-03T00:54:41 - Saving resume data completed.
+(N) 2026-12-03T00:54:41 - BitTorrent session successfully finished.
+(N) 2026-12-03T00:54:41 - qBittorrent is now ready to exit
+(N) 2026-12-03T01:00:22 - qBittorrent v5.2.3 started. Process ID: 149
+(N) 2026-12-03T01:00:22 - Using config directory: /config/qBittorrent
+(N) 2026-12-03T01:00:22 - Trying to listen on the following list of IP addresses: "0.0.0.0:6881,[::]:6881"
+(I) 2026-12-03T01:00:22 - Peer ID: "-qB5230-"
+(I) 2026-12-03T01:00:22 - HTTP User-Agent: "qBittorrent/5.2.3"
+(I) 2026-12-03T01:00:22 - Distributed Hash Table (DHT) support: ON
+(I) 2026-12-03T01:00:22 - Local Peer Discovery support: ON
+(I) 2026-12-03T01:00:22 - Peer Exchange (PeX) support: ON
+(I) 2026-12-03T01:00:22 - Anonymous mode: OFF
+(I) 2026-12-03T01:00:22 - Encryption support: ON
+(I) 2026-12-03T01:00:22 - Successfully listening on IP. IP: "127.0.0.1". Port: "TCP/6881"
+(I) 2026-12-03T01:00:22 - Successfully listening on IP. IP: "127.0.0.1". Port: "UTP/6881"
+(I) 2026-12-03T01:00:22 - Successfully listening on IP. IP: "::1". Port: "TCP/6881"
+(I) 2026-12-03T01:00:22 - Successfully listening on IP. IP: "::1". Port: "UTP/6881"
+(N) 2026-12-03T01:00:22 - Restored torrent. Torrent: "Lanterns 2026 S01E08 1080p WEB h264-ETHEL"
+(W) 2026-12-03T01:00:22 - Failed to restore torrent. Files were probably moved or storage isn't accessible. Torrent: "Lanterns 2026 S01E08 1080p WEB h264-ETHEL". Reason: "Lanterns.2026.S01E08.1080p.WEB.h264-ETHEL[EZTVx.to].mkv fast resume rejected. file_stat(/downloads/series/Lanterns (2026)/Season 01/Lanterns.2026.S01E08.1080p.WEB.h264-ETHEL[EZTVx.to].mkv): mismatching file size"
+(N) 2026-12-03T01:00:22 - Restored torrent. Torrent: "Lanterns 2026 S01E02 1080p WEB h264-ETHEL"
+(N) 2026-12-03T01:00:22 - Restored torrent. Torrent: "Lanterns 2026 S01E05 1080p WEB h264-ETHEL"
+(N) 2026-12-03T01:00:22 - Restored torrent. Torrent: "Lanterns 2026 S01E04 1080p WEB H264-CAKES"
+(N) 2026-12-03T01:00:22 - Restored torrent. Torrent: "Lanterns 2026 S01E03 1080p WEB h264-ETHEL"
+(N) 2026-12-03T01:00:22 - Restored torrent. Torrent: "Lanterns 2026 S01E01 1080p WEB H264-CAKES"
+(N) 2026-12-03T01:00:22 - Restored torrent. Torrent: "Lanterns 2026 S01E06 1080p WEB H264-CAKES"
+(I) 2026-12-03T01:00:22 - IP geolocation database loaded. Type: DBIP-Country-Lite. Build time: Tue Dec 1 04:37:53 2026.
+(N) 2026-12-03T01:00:22 - Using built-in WebUI.
+(N) 2026-12-03T01:00:22 - WebUI translation for selected locale (en) has been successfully loaded.
+(N) 2026-12-03T01:00:22 - WebUI: Now listening on IP: *, port: 9090
+(N) 2026-12-03T01:00:59 - qBittorrent termination initiated
+(N) 2026-12-03T01:00:59 - Saving resume data completed.
+(N) 2026-12-03T01:00:59 - BitTorrent session successfully finished.
+(N) 2026-12-03T01:00:59 - qBittorrent is now ready to exit
+(N) 2026-12-03T01:01:03 - qBittorrent v5.2.3 started. Process ID: 150
+(N) 2026-12-03T01:01:03 - Using config directory: /config/qBittorrent
+(N) 2026-12-03T01:01:03 - Trying to listen on the following list of IP addresses: "0.0.0.0:6881,[::]:6881"
+(I) 2026-12-03T01:01:03 - Peer ID: "-qB5230-"
+(I) 2026-12-03T01:01:03 - HTTP User-Agent: "qBittorrent/5.2.3"
+(I) 2026-12-03T01:01:03 - Distributed Hash Table (DHT) support: ON
+(I) 2026-12-03T01:01:03 - Local Peer Discovery support: ON
+(I) 2026-12-03T01:01:03 - Peer Exchange (PeX) support: ON
+(I) 2026-12-03T01:01:03 - Anonymous mode: OFF
+(I) 2026-12-03T01:01:03 - Encryption support: ON
+(I) 2026-12-03T01:01:03 - Successfully listening on IP. IP: "127.0.0.1". Port: "TCP/6881"
+(I) 2026-12-03T01:01:03 - Successfully listening on IP. IP: "127.0.0.1". Port: "UTP/6881"
+(I) 2026-12-03T01:01:03 - Successfully listening on IP. IP: "172.29.0.2". Port: "TCP/6881"
+(I) 2026-12-03T01:01:03 - Successfully listening on IP. IP: "172.29.0.2". Port: "UTP/6881"
+(I) 2026-12-03T01:01:03 - Successfully listening on IP. IP: "::1". Port: "TCP/6881"
+(I) 2026-12-03T01:01:03 - Successfully listening on IP. IP: "::1". Port: "UTP/6881"
+(N) 2026-12-03T01:01:03 - Restored torrent. Torrent: "Lanterns 2026 S01E08 1080p WEB h264-ETHEL"
+(W) 2026-12-03T01:01:03 - Failed to restore torrent. Files were probably moved or storage isn't accessible. Torrent: "Lanterns 2026 S01E08 1080p WEB h264-ETHEL". Reason: "Lanterns.2026.S01E08.1080p.WEB.h264-ETHEL[EZTVx.to].mkv fast resume rejected. file_stat(/downloads/series/Lanterns (2026)/Season 01/Lanterns.2026.S01E08.1080p.WEB.h264-ETHEL[EZTVx.to].mkv): mismatching file size"
+(N) 2026-12-03T01:01:03 - Restored torrent. Torrent: "Lanterns 2026 S01E02 1080p WEB h264-ETHEL"
+(N) 2026-12-03T01:01:03 - Restored torrent. Torrent: "Lanterns 2026 S01E05 1080p WEB h264-ETHEL"
+(N) 2026-12-03T01:01:03 - Restored torrent. Torrent: "Lanterns 2026 S01E04 1080p WEB H264-CAKES"
+(N) 2026-12-03T01:01:03 - Restored torrent. Torrent: "Lanterns 2026 S01E03 1080p WEB h264-ETHEL"
+(N) 2026-12-03T01:01:03 - Restored torrent. Torrent: "Lanterns 2026 S01E01 1080p WEB H264-CAKES"
+(N) 2026-12-03T01:01:03 - Restored torrent. Torrent: "Lanterns 2026 S01E06 1080p WEB H264-CAKES"
+(I) 2026-12-03T01:01:03 - IP geolocation database loaded. Type: DBIP-Country-Lite. Build time: Tue Dec 1 04:37:53 2026.
+(N) 2026-12-03T01:01:03 - Using built-in WebUI.
+(N) 2026-12-03T01:01:03 - WebUI translation for selected locale (en) has been successfully loaded.
+(N) 2026-12-03T01:01:03 - WebUI: Now listening on IP: *, port: 9090
+(I) 2026-12-03T01:01:04 - Detected external IP. IP: "169.1.216.75"
+(N) 2026-12-03T01:01:04 - WebAPI login success. IP: ::ffff:172.29.0.3
+(N) 2026-12-03T01:01:04 - WebAPI login success. IP: ::ffff:172.29.0.4
+(N) 2026-12-03T01:01:13 - Added new torrent. Torrent: "The Death of Robin Hood (2026) [1080p] [WEBRip] [5.1]"
+(N) 2026-12-03T01:01:29 - Torrent removed. Torrent: "The Death of Robin Hood (2026) [1080p] [WEBRip] [5.1]"
+(N) 2026-12-03T01:01:29 - Torrent content removed. Torrent: "The Death of Robin Hood (2026) [1080p] [WEBRip] [5.1]"
+(N) 2026-12-03T01:01:39 - Torrent removed. Torrent: "Lanterns 2026 S01E05 1080p WEB h264-ETHEL"
+(N) 2026-12-03T01:01:41 - Torrent removed. Torrent: "Lanterns 2026 S01E04 1080p WEB H264-CAKES"
+(N) 2026-12-03T01:01:47 - Torrent removed. Torrent: "Lanterns 2026 S01E08 1080p WEB h264-ETHEL"
+(N) 2026-12-03T01:01:49 - Torrent removed. Torrent: "Lanterns 2026 S01E02 1080p WEB h264-ETHEL"
+(N) 2026-12-03T01:01:50 - Torrent removed. Torrent: "Lanterns 2026 S01E06 1080p WEB H264-CAKES"
+(N) 2026-12-03T01:01:51 - Torrent removed. Torrent: "Lanterns 2026 S01E03 1080p WEB h264-ETHEL"
+(N) 2026-12-03T01:01:54 - Torrent removed. Torrent: "Lanterns 2026 S01E01 1080p WEB H264-CAKES"
+(N) 2026-12-03T01:02:08 - Added new torrent. Torrent: "The Death of Robin Hood (2026) [1080p] [WEBRip] [5.1]"
+(N) 2026-12-03T01:06:03 - Torrent download finished. Torrent: "The Death of Robin Hood (2026) [1080p] [WEBRip] [5.1]"
+(N) 2026-12-03T01:06:29 - Torrent removed. Torrent: "The Death of Robin Hood (2026) [1080p] [WEBRip] [5.1]"
+(N) 2026-12-03T01:32:46 - Added new torrent. Torrent: "A Knight of the Seven Kingdoms S01E01 The Hedge Knight 2160p HMAX WEB-DL DD"
+(N) 2026-12-03T01:32:46 - Added new torrent. Torrent: "A Knight of the Seven Kingdoms S01E02 Hard Salt Beef 2160p HMAX WEB-DL DDP5"
+(N) 2026-12-03T01:32:46 - Added new torrent. Torrent: "A Knight of the Seven Kingdoms S01E03 The Squire 2160p HMAX WEB-DL DDP5 1 D"
+(N) 2026-12-03T01:32:46 - Added new torrent. Torrent: "A Knight of the Seven Kingdoms S01E04 Seven 2160p HMAX WEB-DL DDP5 1 Atmos"
+(N) 2026-12-03T01:32:46 - Added new torrent. Torrent: "A Knight of the Seven Kingdoms S01E05 2160p HMAX WEB-DL DV H 265 DDP5 1 Atm"
+(N) 2026-12-03T01:32:46 - Added new torrent. Torrent: "A Knight of the Seven Kingdoms S01E06 The Morrow 2160p HMAX WEB-DL DDP5 1 D"
+(N) 2026-12-03T01:44:50 - Torrent download finished. Torrent: "A Knight of the Seven Kingdoms S01E03 The Squire 2160p HMAX WEB-DL DDP5 1 D"
+(N) 2026-12-03T01:45:18 - Torrent download finished. Torrent: "A Knight of the Seven Kingdoms S01E01 The Hedge Knight 2160p HMAX WEB-DL DD"
+(N) 2026-12-03T01:45:41 - Torrent download finished. Torrent: "A Knight of the Seven Kingdoms S01E02 Hard Salt Beef 2160p HMAX WEB-DL DDP5"
+(N) 2026-12-03T01:57:06 - Torrent download finished. Torrent: "A Knight of the Seven Kingdoms S01E04 Seven 2160p HMAX WEB-DL DDP5 1 Atmos"
+(N) 2026-12-03T01:59:08 - Torrent download finished. Torrent: "A Knight of the Seven Kingdoms S01E05 2160p HMAX WEB-DL DV H 265 DDP5 1 Atm"
+(N) 2026-12-03T02:00:24 - Torrent download finished. Torrent: "A Knight of the Seven Kingdoms S01E06 The Morrow 2160p HMAX WEB-DL DDP5 1 D"
+(N) 2026-12-03T07:00:28 - Added new torrent. Torrent: "Billy Elliot (2000) BDRip 1080p ENG-ITA x264 BluRay"
+(N) 2026-12-03T07:00:35 - Torrent removed. Torrent: "A Knight of the Seven Kingdoms S01E01 The Hedge Knight 2160p HMAX WEB-DL DD"
+(N) 2026-12-03T07:00:38 - Torrent removed. Torrent: "A Knight of the Seven Kingdoms S01E06 The Morrow 2160p HMAX WEB-DL DDP5 1 D"
+(N) 2026-12-03T07:00:40 - Torrent removed. Torrent: "A Knight of the Seven Kingdoms S01E03 The Squire 2160p HMAX WEB-DL DDP5 1 D"
+(N) 2026-12-03T07:00:41 - Torrent removed. Torrent: "A Knight of the Seven Kingdoms S01E02 Hard Salt Beef 2160p HMAX WEB-DL DDP5"
+(N) 2026-12-03T07:00:43 - Torrent removed. Torrent: "A Knight of the Seven Kingdoms S01E05 2160p HMAX WEB-DL DV H 265 DDP5 1 Atm"
+(N) 2026-12-03T07:00:46 - Torrent removed. Torrent: "A Knight of the Seven Kingdoms S01E04 Seven 2160p HMAX WEB-DL DDP5 1 Atmos"
+(N) 2026-12-03T10:59:44 - Torrent download finished. Torrent: "Billy Elliot (2000) BDRip 1080p ENG-ITA x264 BluRay"
+(N) 2026-12-03T15:34:22 - qBittorrent termination initiated
+(N) 2026-12-03T15:34:22 - Saving resume data completed.
+(N) 2026-12-03T15:34:22 - BitTorrent session successfully finished.
+(N) 2026-12-03T15:34:22 - qBittorrent is now ready to exit
+(N) 2026-12-03T15:34:27 - qBittorrent v5.2.3 started. Process ID: 149
+(N) 2026-12-03T15:34:27 - Using config directory: /config/qBittorrent
+(N) 2026-12-03T15:34:27 - Trying to listen on the following list of IP addresses: "0.0.0.0:6881,[::]:6881"
+(I) 2026-12-03T15:34:27 - Peer ID: "-qB5230-"
+(I) 2026-12-03T15:34:27 - HTTP User-Agent: "qBittorrent/5.2.3"
+(I) 2026-12-03T15:34:27 - Distributed Hash Table (DHT) support: ON
+(I) 2026-12-03T15:34:27 - Local Peer Discovery support: ON
+(I) 2026-12-03T15:34:27 - Peer Exchange (PeX) support: ON
+(I) 2026-12-03T15:34:27 - Anonymous mode: OFF
+(I) 2026-12-03T15:34:27 - Encryption support: ON
+(I) 2026-12-03T15:34:27 - Successfully listening on IP. IP: "127.0.0.1". Port: "TCP/6881"
+(I) 2026-12-03T15:34:27 - Successfully listening on IP. IP: "127.0.0.1". Port: "UTP/6881"
+(I) 2026-12-03T15:34:27 - Successfully listening on IP. IP: "172.29.0.2". Port: "TCP/6881"
+(I) 2026-12-03T15:34:27 - Successfully listening on IP. IP: "172.29.0.2". Port: "UTP/6881"
+(I) 2026-12-03T15:34:27 - Successfully listening on IP. IP: "::1". Port: "TCP/6881"
+(I) 2026-12-03T15:34:27 - Successfully listening on IP. IP: "::1". Port: "UTP/6881"
+(N) 2026-12-03T15:34:27 - Restored torrent. Torrent: "Billy Elliot (2000) BDRip 1080p ENG-ITA x264 BluRay"
+(I) 2026-12-03T15:34:27 - IP geolocation database loaded. Type: DBIP-Country-Lite. Build time: Tue Dec 1 04:37:53 2026.
+(N) 2026-12-03T15:34:27 - Using built-in WebUI.
+(N) 2026-12-03T15:34:27 - WebUI translation for selected locale (en) has been successfully loaded.
+(N) 2026-12-03T15:34:27 - WebUI: Now listening on IP: *, port: 9090
+(I) 2026-12-03T15:34:27 - Detected external IP. IP: "169.1.216.75"
+(N) 2026-12-03T15:34:27 - WebAPI login success. IP: ::ffff:172.29.0.4
+(N) 2026-12-03T15:34:27 - WebAPI login success. IP: ::ffff:172.29.0.3
+(N) 2026-12-03T15:36:53 - qBittorrent termination initiated
+(N) 2026-12-03T15:36:53 - Saving resume data completed.
+(N) 2026-12-03T15:36:53 - BitTorrent session successfully finished.
+(N) 2026-12-03T15:36:53 - qBittorrent is now ready to exit
+(N) 2026-12-03T15:36:57 - qBittorrent v5.2.3 started. Process ID: 149
+(N) 2026-12-03T15:36:57 - Using config directory: /config/qBittorrent
+(N) 2026-12-03T15:36:57 - Trying to listen on the following list of IP addresses: "0.0.0.0:6881,[::]:6881"
+(I) 2026-12-03T15:36:57 - Peer ID: "-qB5230-"
+(I) 2026-12-03T15:36:57 - HTTP User-Agent: "qBittorrent/5.2.3"
+(I) 2026-12-03T15:36:57 - Distributed Hash Table (DHT) support: ON
+(I) 2026-12-03T15:36:57 - Local Peer Discovery support: ON
+(I) 2026-12-03T15:36:57 - Peer Exchange (PeX) support: ON
+(I) 2026-12-03T15:36:57 - Anonymous mode: OFF
+(I) 2026-12-03T15:36:57 - Encryption support: ON
+(I) 2026-12-03T15:36:57 - Successfully listening on IP. IP: "127.0.0.1". Port: "TCP/6881"
+(I) 2026-12-03T15:36:57 - Successfully listening on IP. IP: "127.0.0.1". Port: "UTP/6881"
+(I) 2026-12-03T15:36:57 - Successfully listening on IP. IP: "172.29.0.2". Port: "TCP/6881"
+(I) 2026-12-03T15:36:57 - Successfully listening on IP. IP: "172.29.0.2". Port: "UTP/6881"
+(I) 2026-12-03T15:36:57 - Successfully listening on IP. IP: "::1". Port: "TCP/6881"
+(I) 2026-12-03T15:36:57 - Successfully listening on IP. IP: "::1". Port: "UTP/6881"
+(N) 2026-12-03T15:36:57 - Restored torrent. Torrent: "Billy Elliot (2000) BDRip 1080p ENG-ITA x264 BluRay"
+(I) 2026-12-03T15:36:57 - IP geolocation database loaded. Type: DBIP-Country-Lite. Build time: Tue Dec 1 04:37:53 2026.
+(N) 2026-12-03T15:36:57 - Using built-in WebUI.
+(N) 2026-12-03T15:36:57 - WebUI translation for selected locale (en) has been successfully loaded.
+(N) 2026-12-03T15:36:57 - WebUI: Now listening on IP: *, port: 9090
+(I) 2026-12-03T15:36:57 - Detected external IP. IP: "169.1.216.75"
+(N) 2026-12-03T15:36:58 - WebAPI login success. IP: ::ffff:172.29.0.4
+(N) 2026-12-03T15:36:58 - WebAPI login success. IP: ::ffff:172.29.0.3
+(N) 2026-12-03T15:37:50 - WebAPI login success. IP: ::ffff:172.29.0.3
+(N) 2026-12-03T15:37:51 - WebAPI login success. IP: ::ffff:172.29.0.4
+(N) 2026-12-03T15:41:22 - qBittorrent termination initiated
+(N) 2026-12-03T15:41:22 - Saving resume data completed.
+(N) 2026-12-03T15:41:22 - BitTorrent session successfully finished.
+(N) 2026-12-03T15:41:22 - qBittorrent is now ready to exit
+(N) 2026-12-03T15:41:27 - qBittorrent v5.2.3 started. Process ID: 149
+(N) 2026-12-03T15:41:27 - Using config directory: /config/qBittorrent
+(N) 2026-12-03T15:41:27 - Trying to listen on the following list of IP addresses: "0.0.0.0:6881,[::]:6881"
+(I) 2026-12-03T15:41:27 - Peer ID: "-qB5230-"
+(I) 2026-12-03T15:41:27 - HTTP User-Agent: "qBittorrent/5.2.3"
+(I) 2026-12-03T15:41:27 - Distributed Hash Table (DHT) support: ON
+(I) 2026-12-03T15:41:27 - Local Peer Discovery support: ON
+(I) 2026-12-03T15:41:27 - Peer Exchange (PeX) support: ON
+(I) 2026-12-03T15:41:27 - Anonymous mode: OFF
+(I) 2026-12-03T15:41:27 - Encryption support: ON
+(I) 2026-12-03T15:41:27 - Successfully listening on IP. IP: "127.0.0.1". Port: "TCP/6881"
+(I) 2026-12-03T15:41:27 - Successfully listening on IP. IP: "127.0.0.1". Port: "UTP/6881"
+(I) 2026-12-03T15:41:27 - Successfully listening on IP. IP: "172.29.0.2". Port: "TCP/6881"
+(I) 2026-12-03T15:41:27 - Successfully listening on IP. IP: "172.29.0.2". Port: "UTP/6881"
+(I) 2026-12-03T15:41:27 - Successfully listening on IP. IP: "::1". Port: "TCP/6881"
+(I) 2026-12-03T15:41:27 - Successfully listening on IP. IP: "::1". Port: "UTP/6881"
+(N) 2026-12-03T15:41:27 - Restored torrent. Torrent: "Billy Elliot (2000) BDRip 1080p ENG-ITA x264 BluRay"
+(I) 2026-12-03T15:41:27 - IP geolocation database loaded. Type: DBIP-Country-Lite. Build time: Tue Dec 1 04:37:53 2026.
+(N) 2026-12-03T15:41:27 - Using built-in WebUI.
+(N) 2026-12-03T15:41:27 - WebUI translation for selected locale (en) has been successfully loaded.
+(N) 2026-12-03T15:41:27 - WebUI: Now listening on IP: *, port: 9090
+(I) 2026-12-03T15:41:27 - Detected external IP. IP: "169.1.216.75"
+(N) 2026-12-03T15:41:27 - WebAPI login success. IP: ::ffff:172.29.0.4
+(N) 2026-12-03T15:41:27 - WebAPI login success. IP: ::ffff:172.29.0.3
+(N) 2026-12-03T15:41:56 - Torrent removed. Torrent: "Billy Elliot (2000) BDRip 1080p ENG-ITA x264 BluRay"

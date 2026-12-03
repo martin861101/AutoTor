@@ -282,9 +282,9 @@ legend small { color: var(--muted); font-size: 0.83rem; }
 .library-delete { min-height: 44px; padding: 0 12px; font-size: 0.8rem; }
 .queue-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 20px; }
 .queue-controls { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 14px; min-width: 0; }
-.jellyfin-control { display: grid; gap: 5px; }
-.jellyfin-control .button { min-height: 44px; }
-.jellyfin-control small { color: var(--muted); font-size: 0.75rem; }
+.library-scan-control { display: grid; gap: 5px; }
+.library-scan-control .button { min-height: 44px; }
+.library-scan-control small { color: var(--muted); font-size: 0.75rem; }
 .filters { display: flex; gap: 8px; }
 .filters button {
   display: flex;

@@ -162,17 +162,20 @@ export default function App() {
   const [notice, setNotice] = useState(null)
   const [jellyfinConfigured, setJellyfinConfigured] = useState(false)
   const [refreshingJellyfin, setRefreshingJellyfin] = useState(false)
+  const [plexConfigured, setPlexConfigured] = useState(false)
+  const [scanningPlex, setScanningPlex] = useState(false)
   const [libraryOpen, setLibraryOpen] = useState(false)
 
   const showNotice = useCallback((message, type = 'error') => setNotice({ message, type }), [])
   const load = useCallback(async () => {
-    const [healthResult, storageResult, torrentsResult, jellyfinResult] = await Promise.allSettled([
-      api('/api/health'), api('/api/storage'), api('/api/torrents'), api('/api/jellyfin'),
+    const [healthResult, storageResult, torrentsResult, jellyfinResult, plexResult] = await Promise.allSettled([
+      api('/api/health'), api('/api/storage'), api('/api/torrents'), api('/api/jellyfin'), api('/api/plex'),
     ])
     setHealth(healthResult.status === 'fulfilled' ? healthResult.value : { status: 'degraded' })
     if (storageResult.status === 'fulfilled') setStorage(storageResult.value.destinations)
     if (torrentsResult.status === 'fulfilled') setTorrents(torrentsResult.value.torrents)
     setJellyfinConfigured(jellyfinResult.status === 'fulfilled' && jellyfinResult.value.configured)
+    setPlexConfigured(plexResult.status === 'fulfilled' && plexResult.value.configured)
   }, [])
 
   useEffect(() => {
@@ -251,15 +254,15 @@ export default function App() {
     }
   }
 
-  const refreshJellyfin = async () => {
-    setRefreshingJellyfin(true)
+  const requestLibraryScan = async (path, setRequesting) => {
+    setRequesting(true)
     try {
-      const result = await api('/api/jellyfin/refresh', { method: 'POST' })
+      const result = await api(path, { method: 'POST' })
       showNotice(result.message, 'success')
     } catch (error) {
       showNotice(error.message)
     } finally {
-      setRefreshingJellyfin(false)
+      setRequesting(false)
     }
   }
 
@@ -363,11 +366,17 @@ export default function App() {
               <div className="filters" aria-label="Filter downloads">
                 {['all', 'downloading', 'paused', 'completed'].map((key) => <button key={key} className={filter === key ? 'active' : ''} onClick={() => setFilter(key)}><span>{key[0].toUpperCase() + key.slice(1)}</span><i>{counts[key]}</i></button>)}
               </div>
-              <div className="jellyfin-control">
-                <button className="button secondary" onClick={refreshJellyfin} disabled={!jellyfinConfigured || refreshingJellyfin} aria-busy={refreshingJellyfin} aria-describedby="jellyfin-hint">
+              <div className="library-scan-control">
+                <button className="button secondary" onClick={() => requestLibraryScan('/api/jellyfin/refresh', setRefreshingJellyfin)} disabled={!jellyfinConfigured || refreshingJellyfin} aria-busy={refreshingJellyfin} aria-describedby="jellyfin-hint">
                   <Icon name="refresh" />{refreshingJellyfin ? 'Requesting refresh…' : 'Refresh Jellyfin'}
                 </button>
                 <small id="jellyfin-hint">{jellyfinConfigured ? 'Scan your libraries after downloads finish.' : 'Connect Jellyfin to enable library refresh.'}</small>
+              </div>
+              <div className="library-scan-control">
+                <button className="button secondary" onClick={() => requestLibraryScan('/api/plex/scan', setScanningPlex)} disabled={!plexConfigured || scanningPlex} aria-busy={scanningPlex} aria-describedby="plex-hint">
+                  <Icon name="refresh" />{scanningPlex ? 'Requesting scan…' : 'Sync to Plex'}
+                </button>
+                <small id="plex-hint">{plexConfigured ? 'Scan Movies and Series for new files.' : 'Connect Plex to enable library scans.'}</small>
               </div>
             </div>
           </div>

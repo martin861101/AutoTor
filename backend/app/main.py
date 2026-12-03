@@ -6,12 +6,14 @@ from contextlib import asynccontextmanager
 from typing import Literal
 from urllib.parse import parse_qs, urlparse
 from pathlib import PurePosixPath
+from xml.etree.ElementTree import ParseError
 
 import httpx
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
+from . import plex
 from .config import Settings, get_settings
 from .fetcher import BulkLink, FetchError, episode_identity, fetch_magnet, scan_bulk_links
 from .library import LibraryError, check_delete, delete_library_item, list_library
@@ -318,6 +320,51 @@ async def refresh_jellyfin(request: Request):
     if not response.is_success:
         raise HTTPException(status_code=502, detail="Jellyfin could not accept the library refresh. Check the server and try again.")
     return {"message": "Jellyfin library refresh requested. New media may take a few minutes to appear."}
+
+
+@app.get("/api/plex")
+async def plex_status(request: Request):
+    settings = request.app.state.settings
+    return {"configured": bool(settings.plex_url.strip() and settings.plex_token.strip())}
+
+
+@app.post("/api/plex/scan", status_code=202)
+async def scan_plex(request: Request):
+    settings = request.app.state.settings
+    server_url, token = settings.plex_url.strip(), settings.plex_token.strip()
+    if not server_url or not token:
+        raise HTTPException(status_code=503, detail="Configure the Plex server URL and token to scan its libraries.")
+
+    requested = 0
+    try:
+        async with plex.connect(server_url, token) as client:
+            sections = await plex.library_ids(client)
+            if not sections:
+                raise HTTPException(status_code=404, detail="Plex has no libraries using the Movies or Series folders.")
+            for section in sections:
+                response = await client.get(f"library/sections/{section}/refresh")
+                response.raise_for_status()
+                requested += 1
+    except httpx.InvalidURL as exc:
+        raise HTTPException(status_code=503, detail="Configure a valid HTTP or HTTPS Plex server URL.") from exc
+    except httpx.TimeoutException as exc:
+        raise HTTPException(status_code=504, detail="Plex timed out. Check Plex Activity for any scans already started.") from exc
+    except httpx.HTTPStatusError as exc:
+        detail = "Plex could not accept the library scan."
+        if exc.response.status_code in {401, 403}:
+            detail = "Plex rejected the token. Check its permissions."
+        if requested:
+            detail += f" Plex already accepted {requested} of {len(sections)} scan requests."
+        raise HTTPException(status_code=502, detail=detail) from exc
+    except httpx.RequestError as exc:
+        detail = "Could not reach Plex. Check the server URL and connection."
+        if requested:
+            detail += f" Plex already accepted {requested} of {len(sections)} scan requests."
+        raise HTTPException(status_code=502, detail=detail) from exc
+    except ParseError as exc:
+        raise HTTPException(status_code=502, detail="Plex returned an unreadable library list.") from exc
+
+    return {"message": "Plex library scan requested. New media may take a few minutes to appear."}
 
 
 @app.get("/api/torrents")

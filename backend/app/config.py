@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     jellyfin_url: str = ""
     jellyfin_api_key: str = ""
     jellyfin_timeout_seconds: float = 120.0
+    plex_url: str = ""
+    plex_token: str = ""
     trusted_networks: str = "127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
     fetch_timeout_seconds: float = 10.0
     fetch_max_bytes: int = 2_000_000

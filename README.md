@@ -141,6 +141,10 @@ Use **Browse library** to list the Movies and Series Windows shares, open folder
 
 Use **Refresh Jellyfin** beside the download filters after a download completes to scan your Jellyfin libraries for new media. The button reports when the refresh request succeeds or fails. Setup instructions are in [docs/JELLYFIN.md](docs/JELLYFIN.md).
 
+## Plex library scan
+
+Use **Sync to Plex** beside **Refresh Jellyfin** to scan Plex libraries that use `/media/movies` or `/media/series`. Set `AUTOTOR_PLEX_TOKEN` in an owner-readable `.plex.env` file. The default Plex URL is `http://host.docker.internal:32400` for a Plex server on the Docker host. Override `AUTOTOR_PLEX_URL` in `.env` if your server uses another address.
+
 ## 🛡️ Security & storage protection
 
 AutoTor is intended for a **trusted local network**, not direct public internet exposure.

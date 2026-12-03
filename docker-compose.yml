@@ -36,6 +36,12 @@ services:
     restart: "no"
     depends_on:
       - qbittorrent
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    env_file:
+      - path: ./.plex.env
+        required: false
+        format: raw
     environment:
       AUTOTOR_QB_URL: http://qbittorrent:9090
       AUTOTOR_QB_USERNAME: ${QBITTORRENT_USERNAME:-admin}
@@ -44,6 +50,7 @@ services:
       AUTOTOR_JELLYFIN_URL: ${AUTOTOR_JELLYFIN_URL:-}
       AUTOTOR_JELLYFIN_API_KEY: ${AUTOTOR_JELLYFIN_API_KEY:-}
       AUTOTOR_JELLYFIN_TIMEOUT_SECONDS: ${AUTOTOR_JELLYFIN_TIMEOUT_SECONDS:-120}
+      AUTOTOR_PLEX_URL: ${AUTOTOR_PLEX_URL:-http://host.docker.internal:32400}
       AUTOTOR_SERIES_VOLUME_ID: external-media
       AUTOTOR_MOVIES_VOLUME_ID: external-media
     volumes:
